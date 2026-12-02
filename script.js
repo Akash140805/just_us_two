@@ -22,8 +22,8 @@ const fill = t =>
   t.replaceAll("{you}", CONFIG.you)
    .replaceAll("{them}", CONFIG.them);
 
-$("#sub").textContent = fill("{them}, I made something for you ♡");
-$("#to").textContent = fill("For {them}");
+// $("#sub").textContent = fill("{them}, I made something for you ♡");
+$("#to").textContent = fill("My always");
 
 /* Sky: clouds + floating hearts */
 const sky = $("#sky");
@@ -101,6 +101,8 @@ function fadeIn() {
 
   }).catch(error => {
     console.log("Music could not play:", error);
+    on = false;
+    ui();
   });
 }
 
@@ -151,13 +153,13 @@ $("#mus").onclick = () => {
 };
 
 /* Pause when tab is hidden */
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden && on) {
-    music.pause();
-  } else if (!document.hidden && on) {
-    music.play();
-  }
-});
+// document.addEventListener("visibilitychange", () => {
+//   if (document.hidden && on) {
+//     music.pause();
+//   } else if (!document.hidden && on) {
+//     music.play();
+//   }
+// });
 
 
 /* Flower shower */
