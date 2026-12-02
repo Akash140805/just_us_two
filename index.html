@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Monthsary 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="sky" id="sky"></div>
+<main class="stage" id="stage">
+  <div><h1 id="title">Happy Monthsary</h1><p class="sub" id="sub"></p></div>
+  <button class="env" id="env" aria-label="Open your letter">
+    <span class="back"></span>
+    <span class="card">💗</span>
+    <span class="front"></span>
+    <span class="to" id="to"></span>
+    <span class="flap"></span>
+    <span class="seal">♥</span>
+  </button>
+  <p class="hint" id="hint">Tap the envelope 💌</p>
+</main>
+
+<section class="letter" id="letter" aria-hidden="true" aria-label="Your love letter">
+  <div class="paper">
+    <i class="tape"></i><div class="stamp">♥</div>
+    <button class="close" id="close" aria-label="Fold the letter">✕</button>
+    <div class="scroll" id="scroll"></div>
+  </div>
+</section>
+
+<div class="fx" id="fx"></div>
+<div class="mus"><button id="mus" class="off" aria-pressed="false" aria-label="Music on or off" title="Music on/off">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/><path class="sl" d="M3.5 3.5l17 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+</button></div>
+<div class="rst" id="rstw" hidden><button id="rst" aria-label="Replay from the start">↻ Replay</button></div>
+
+<script src="script.js"></script>
+</body></html>
