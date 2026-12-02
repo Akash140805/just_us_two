@@ -64,13 +64,15 @@ for (let i = 0; i < 14; i++) {
 
 /* Music: Your Own MP3 with Fade In and Fade Out */
 
-const music = new Audio("music.mp3");
+
+/* Music: Mobile-compatible MP3 */
+
+const music = new Audio("./music.mp3");
 
 music.loop = true;
-music.volume = 0;
+music.preload = "auto";
 
 let on = false;
-let fadeInterval = null;
 
 function ui() {
   const b = $("#mus");
@@ -79,78 +81,31 @@ function ui() {
   b.setAttribute("aria-pressed", on);
 }
 
-/* Smooth Fade In */
-function fadeIn() {
-  clearInterval(fadeInterval);
-
-  music.volume = 0;
-
-  music.play().then(() => {
-    let volume = 0;
-
-    fadeInterval = setInterval(() => {
-      volume += 0.02;
-
-      if (volume >= 0.5) {
-        volume = 0.5;
-        clearInterval(fadeInterval);
-      }
-
-      music.volume = volume;
-    }, 50);
-
-  }).catch(error => {
-    console.log("Music could not play:", error);
-    on = false;
-    ui();
-  });
-}
-
-/* Smooth Fade Out */
-function fadeOut() {
-  clearInterval(fadeInterval);
-
-  let volume = music.volume;
-
-  fadeInterval = setInterval(() => {
-    volume -= 0.02;
-
-    if (volume <= 0) {
-      volume = 0;
-
-      clearInterval(fadeInterval);
-      music.pause();
-      music.currentTime = 0;
-    }
-
-    music.volume = volume;
-  }, 50);
-}
-
-/* Music ON */
 function musicOn() {
   if (on) return;
 
   on = true;
   ui();
 
-  fadeIn();
+  music.play().catch(error => {
+    console.log("Music playback failed:", error);
+    on = false;
+    ui();
+  });
 }
 
-/* Music OFF */
 function musicOff() {
-  if (!on) return;
-
   on = false;
   ui();
 
-  fadeOut();
+  music.pause();
+  music.currentTime = 0;
 }
 
-/* Music Button */
 $("#mus").onclick = () => {
   on ? musicOff() : musicOn();
 };
+
 
 /* Pause when tab is hidden */
 // document.addEventListener("visibilitychange", () => {
